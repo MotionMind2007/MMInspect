@@ -36,7 +36,7 @@ To run this project locally on your machine, follow these simple steps:
 
 1. **Clone the Repository:**
     ```bash
-    git clone [https://github.com/MotionMind2007/MMInspect.git](https://github.com/MotionMind2007/MMInspect.git)
+    git clone https://github.com/MotionMind2007/MMInspect.git
     ```
 
 2. **Open in Android Studio**:
