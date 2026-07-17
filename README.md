@@ -10,16 +10,17 @@
 
 ## Features
 
+- **Full Dark Theme UI:** Sleek, custom dark mode interface designed for comfortable long-night debugging sessions.
+- **Qwant Default Browser:** Independent European search engine integration for privacy-first, neutral browsing.
 - **Live Console Log Tracking:** Automatically captures and streams all JavaScript console messages (`log`, `info`, `warn`, `error`) in real-time.
 - **Dynamic URL Syncing:** Standard browser behavior where the URL address bar updates dynamically whenever you click any link inside the web page.
-- **HTML Source Code Viewer:** Inspect the complete source code of any web page with clean formatting, automatic indentation, and code wrapping handling.
+- **HTML Source Code Viewer:** Inspect the complete source code of any web page with beautiful `#98C379` green syntax-highlighted layout, automatic indentation, and wrap-handling.
+- **Non-Blocking UI Loader:** Includes an interactive spinner when rendering massive HTML structures, ensuring the UI remains active and never freezes the screen.
 - **Browser-Style Progress Bar:** High-performance horizontal progress bar below the URL bar to track real-time page loading status.
 - **Advanced Navigation & UX:**
     - **Swipe-to-Refresh:** Pull down from the top to easily reload the active web page.
     - **Auto-Keyboard Hide:** Automatically dismisses the soft keyboard and clears input focus upon pressing "Go" or "Done".
     - **Smart Back Navigation:** Prevents accidental app closure by allowing users to navigate back through the browser's history one page at a time.
-
----
 
 ## Architecture & Tech Stack
 

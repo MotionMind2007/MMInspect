@@ -3,49 +3,57 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="#1E222B">
 
+    <!-- Top Bar Header with Premium Dark Theme -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="8dp"
+        android:padding="10dp"
         android:gravity="center_vertical"
-        android:background="#F2F2F7">
+        android:background="#1E222B">
 
+        <!-- Custom Styled Address Bar -->
         <EditText
             android:id="@+id/etUrl"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="https://www.google.com"
+            android:text="https://www.qwant.com"
             android:inputType="textUri"
             android:imeOptions="actionGo"
-            android:padding="10dp"
+            android:padding="12dp"
             android:background="@android:drawable/editbox_background_normal"
+            android:backgroundTint="#252A35"
+            android:textColor="#E5D9C4"
+            android:textColorHint="#7F8C9F"
             android:textSize="14sp" />
 
         <ImageButton
             android:id="@+id/btnRefresh"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="6dp"
             android:src="@drawable/ic_refresh"
             android:contentDescription="Refresh"
             android:background="?android:attr/selectableItemBackground"
-            app:tint="#333333" />
+            app:tint="#E5D9C4" />
 
+        <!-- Premium Vector Menu Button -->
         <ImageButton
             android:id="@+id/btnMenu"
             android:layout_width="45dp"
             android:layout_height="45dp"
-            android:layout_marginStart="4dp"
-            android:src="@android:drawable/ic_menu_more"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/ic_menu"
             android:contentDescription="Menu"
-            android:background="?android:attr/selectableItemBackground" />
+            android:background="?android:attr/selectableItemBackground"
+            app:tint="#E5D9C4" />
     </LinearLayout>
 
+    <!-- Custom Colored Progress Bar -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
@@ -54,9 +62,10 @@
         android:layout_below="@id/topBar"
         android:max="100"
         android:progressDrawable="@android:drawable/progress_horizontal"
-        android:progressTint="#007AFF"
+        android:progressTint="#E5D9C4"
         android:visibility="gone" />
 
+    <!-- Swipe to Refresh Container -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
@@ -71,17 +80,19 @@
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
+    <!-- Live Console & Inspector Panel in Midnight Dark Mode -->
     <LinearLayout
         android:id="@+id/liveInspectorPanel"
         android:layout_width="match_parent"
         android:layout_height="350dp"
         android:layout_alignParentBottom="true"
-        android:background="#FFFFFF"
+        android:background="#161A22"
         android:orientation="vertical"
         android:elevation="16dp"
         android:padding="16dp"
         android:visibility="gone">
 
+        <!-- Console Header Area -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -94,10 +105,11 @@
                 android:layout_alignParentStart="true"
                 android:layout_centerInParent="true"
                 android:text="Console Logs"
-                android:textColor="#333333"
-                android:textSize="18sp"
+                android:textColor="#E5D9C4"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Control Buttons Container -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -114,7 +126,7 @@
                     android:src="@drawable/ic_delete"
                     android:contentDescription="Clear Logs"
                     android:background="?android:attr/selectableItemBackground"
-                    app:tint="#666666" />
+                    app:tint="#7F8C9F" />
 
                 <ImageButton
                     android:id="@+id/btnPanelClose"
@@ -123,23 +135,36 @@
                     android:src="@drawable/ic_close"
                     android:contentDescription="Close Panel"
                     android:background="?android:attr/selectableItemBackground"
-                    app:tint="#FF3B30" />
+                    app:tint="#FF453A" />
             </LinearLayout>
         </RelativeLayout>
 
+        <!-- Divider Line -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#E5E5EA"
+            android:background="#252A35"
             android:layout_marginBottom="12dp"/>
 
+        <!-- Circular Spinner for Loading (Added back with correct ID) -->
+        <ProgressBar
+            android:id="@+id/panelProgressBar"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:indeterminateTint="#98C379"
+            android:visibility="gone" />
+
+        <!-- Code/Log Area (Added back with correct ID) -->
         <ScrollView
+            android:id="@+id/panelScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true">
 
             <HorizontalScrollView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
                 <TextView
@@ -147,7 +172,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="No data available yet..."
-                    android:textColor="#000000"
+                    android:textColor="#98C379"
                     android:fontFamily="monospace"
                     android:textSize="13sp"
                     android:textIsSelectable="true" />

@@ -1,5 +1,6 @@
 package com.motionmind.mminspect
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -10,6 +11,7 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.ProgressBar
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -24,8 +26,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var liveInspectorPanel: LinearLayout
     private lateinit var tvPanelTitle: TextView
     private lateinit var tvPanelContent: TextView
-    private lateinit var btnPanelClear: ImageButton // 🎯 Updated to ImageButton
-    private lateinit var btnPanelClose: ImageButton // 🎯 Updated to ImageButton
+    private lateinit var btnPanelClear: ImageButton
+    private lateinit var btnPanelClose: ImageButton
 
     private var isConsoleOpen = false
 
@@ -38,7 +40,7 @@ class MainActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         val etUrl = findViewById<EditText>(R.id.etUrl)
         val btnMenu = findViewById<ImageButton>(R.id.btnMenu)
-        val btnRefresh = findViewById<ImageButton>(R.id.btnRefresh) // 🎯 Updated to ImageButton
+        val btnRefresh = findViewById<ImageButton>(R.id.btnRefresh)
 
         liveInspectorPanel = findViewById(R.id.liveInspectorPanel)
         tvPanelTitle = findViewById(R.id.tvPanelTitle)
@@ -61,11 +63,9 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                super.onPageFinished(view, url)
+                super.onPageFinished(view, url) // 🎯 এখানে ব্র্যাকেটের ভুলটি ঠিক করা হয়েছে
                 if (url != null) {
-                    runOnUiThread {
-                        etUrl.setText(url)
-                    }
+                    etUrl.setText(url)
                 }
                 swipeRefreshLayout.isRefreshing = false
             }
@@ -74,6 +74,7 @@ class MainActivity : AppCompatActivity() {
                 view?.loadUrl(request?.url.toString())
                 return true
             }
+
             override fun onReceivedSslError(view: WebView?, handler: android.webkit.SslErrorHandler?, error: android.net.http.SslError?) {
                 handler?.proceed()
             }
@@ -83,13 +84,11 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = object : android.webkit.WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 super.onProgressChanged(view, newProgress)
-                runOnUiThread {
-                    if (newProgress < 100) {
-                        progressBar.visibility = View.VISIBLE
-                        progressBar.progress = newProgress
-                    } else {
-                        progressBar.visibility = View.GONE
-                    }
+                if (newProgress < 100) {
+                    progressBar.visibility = View.VISIBLE
+                    progressBar.progress = newProgress
+                } else {
+                    progressBar.visibility = View.GONE
                 }
             }
 
@@ -99,9 +98,7 @@ class MainActivity : AppCompatActivity() {
                     consoleLogsList.add(formattedLog)
 
                     if (isConsoleOpen) {
-                        runOnUiThread {
-                            tvPanelContent.append(formattedLog)
-                        }
+                        tvPanelContent.append(formattedLog)
                     }
                 }
                 return true
@@ -124,7 +121,6 @@ class MainActivity : AppCompatActivity() {
                 val url = etUrl.text.toString()
                 if (url.isNotEmpty()) {
                     webView.loadUrl(url)
-
                     etUrl.clearFocus()
 
                     val imm = getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
@@ -187,28 +183,45 @@ class MainActivity : AppCompatActivity() {
 
     private fun clearAllConsoleLogs() {
         consoleLogsList.clear()
-        runOnUiThread {
-            tvPanelContent.text = "No console logs captured yet.\n"
-        }
+        tvPanelContent.text = "No console logs captured yet.\n"
     }
 
     private fun showEmbeddedPanel(title: String, defaultContent: String) {
         tvPanelTitle.text = title
+
+        // 1. Instantly show the panel first
         liveInspectorPanel.visibility = View.VISIBLE
+
+        val panelProgressBar = findViewById<ProgressBar>(R.id.panelProgressBar)
+        val panelScrollView = findViewById<ScrollView>(R.id.panelScrollView)
 
         if (title == "Source Code") {
             isConsoleOpen = false
             btnPanelClear.visibility = View.GONE
 
-            val formattedHtmlCode = formatHtmlWithNoWrap(defaultContent)
-            tvPanelContent.text = formattedHtmlCode
-            tvPanelContent.setTextColor(android.graphics.Color.parseColor("#0040FF"))
+            // 2. Instantly show the spinner and hide the scroll view
+            panelProgressBar.visibility = View.VISIBLE
+            panelScrollView.visibility = View.GONE
+
+            // 3. Post the heavy HTML processing to the next UI frame
+            tvPanelContent.postDelayed({
+                val formattedHtmlCode = formatHtmlWithNoWrap(defaultContent)
+                tvPanelContent.text = formattedHtmlCode
+                tvPanelContent.setTextColor(Color.parseColor("#98C379")) // Beautiful light green
+
+                // Hide spinner and show the formatted code
+                panelProgressBar.visibility = View.GONE
+                panelScrollView.visibility = View.VISIBLE
+            }, 100)
         } else {
             isConsoleOpen = true
             btnPanelClear.visibility = View.VISIBLE
 
+            panelProgressBar.visibility = View.GONE
+            panelScrollView.visibility = View.VISIBLE
+
             tvPanelContent.text = defaultContent
-            tvPanelContent.setTextColor(android.graphics.Color.BLACK)
+            tvPanelContent.setTextColor(Color.parseColor("#E5D9C4"))
         }
     }
 

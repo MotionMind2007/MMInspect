@@ -1,10 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MMInspect" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-        <item name="android:statusBarColor">#F2F2F7</item>
-        <item name="android:windowLightStatusBar">true</item>
+    <!-- Base application theme (Dark, Clean and Premium) -->
+    <style name="Base.Theme.MMInspect" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#E5D9C4</item>
+
+        <item name="android:windowBackground">#1E222B</item>
+
+        <item name="android:statusBarColor">#1E222B</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="colorSecondary">#4A5260</item>
+        <item name="colorSurface">#252A35</item>
     </style>
 
     <style name="Theme.MMInspect" parent="Base.Theme.MMInspect" />
